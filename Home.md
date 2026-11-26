@@ -13,7 +13,7 @@ This wiki is a starting point for guides, architecture explanations, and lessons
 
 ## Proposed Documentation Structure
 
-The following chapters outline the planned development of this wiki. For now, they are described on this home page; separate pages and links will be added as their content is written.
+The following chapters outline the documentation structure. Links lead to available pages; the remaining chapters are planned and will be added as their content is written.
 
 ### 1. Project Overview and Architecture
 
@@ -44,12 +44,12 @@ The following chapters outline the planned development of this wiki. For now, th
 - Naming conventions and guidelines for editing library entries.
 - Checking pin numbering, dimensions, and compatibility with the selected component.
 
-### 5. Communication Protocol
+### [5. Communication Protocol](https://github.com/tio-checo/CarMon/wiki/Communication-Protocol)
 
-- Available communication transports for each firmware version.
-- Command and response formats, error conditions, and example sessions.
-- Diagnostic and configuration commands.
-- Identification of implemented and currently unsupported commands.
+- Reference adapted from the original PIC32MX OBD Evaluation Board documentation on tio.cz.
+- ASCII framing, CRC protection, module commands, responses, and examples.
+- Core services, logging, CAN, OBD, RFID, and analog acquisition.
+- Documented gaps and firmware-specific compatibility notes, including the ESP32-S3 port.
 
 ### 6. Measurement, Logging, and Data Analysis
 
