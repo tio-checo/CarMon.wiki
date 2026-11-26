@@ -1,77 +1,77 @@
-# CarMon — dokumentace projektu
+# CarMon — Project Documentation
 
-Vítejte ve wiki projektu **CarMon**, vlastního systému pro sledování a záznam provozních údajů vozidla. Projekt zahrnuje hardware OBD rozhraní, firmware, nástroje pro zpracování naměřených dat a aplikaci pro Android. Vedle původní platformy PIC32 vzniká verze založená na ESP32-S3.
+Welcome to the **CarMon** wiki. CarMon is a custom system for monitoring and logging vehicle operating data. The project includes OBD interface hardware, firmware, data processing tools, and an Android application. An ESP32-S3 version is being developed alongside the original PIC32 platform.
 
-Tato wiki slouží jako rozcestník pro návody, vysvětlení architektury a zkušenosti z vývoje a oživování. Zdrojové soubory, schémata, PCB a dokumentace vázaná na konkrétní verzi zůstávají v hlavním repozitáři.
+This wiki is a starting point for guides, architecture explanations, and lessons from development and board bring-up. Source files, schematics, PCB layouts, and documentation tied to a specific version remain in the main repository.
 
-## Kde začít
+## Getting Started
 
-- [Repozitář CarMon](https://github.com/tio-checo/CarMon) — zdrojové soubory projektu.
-- [README projektu](https://github.com/tio-checo/CarMon#readme) — základní přehled a postupy práce s daty.
-- [Hardware ESP32-S3](https://github.com/tio-checo/CarMon/tree/master/hw/elektro/obdII_conv_esp32s3) — zveřejněné gEDA schéma a PCB.
-- [Knihovny gaf](https://github.com/tio-checo/gaf) — vlastní symboly gEDA a footprinty PCB používané v CarMon; [návod k nastavení](https://github.com/tio-checo/gaf#using-the-libraries).
+- [CarMon repository](https://github.com/tio-checo/CarMon) — project source files.
+- [Project README](https://github.com/tio-checo/CarMon#readme) — an overview and data processing instructions.
+- [ESP32-S3 hardware](https://github.com/tio-checo/CarMon/tree/master/hw/elektro/obdII_conv_esp32s3) — published gEDA schematic and PCB layout.
+- [gaf libraries](https://github.com/tio-checo/gaf) — custom gEDA symbols and PCB footprints used in CarMon; see the [setup instructions](https://github.com/tio-checo/gaf#using-the-libraries).
 
-## Navržená struktura dokumentace
+## Proposed Documentation Structure
 
-Následující kapitoly tvoří plán dalšího rozvoje wiki. Zatím jsou popsány na této úvodní stránce; samostatné stránky a jejich odkazy budou přibývat s obsahem.
+The following chapters outline the planned development of this wiki. For now, they are described on this home page; separate pages and links will be added as their content is written.
 
-### 1. Přehled projektu a architektura
+### 1. Project Overview and Architecture
 
-- Účel CarMon a tok dat od vozidla až po zobrazení a analýzu.
-- Rozdíly mezi původní verzí PIC32 a vznikající verzí ESP32-S3.
-- Hlavní moduly firmwaru, periferie a vazby na hostitelské aplikace.
-- Stav implementace a ověřené funkce jednotlivých verzí.
+- CarMon's purpose and the flow of data from the vehicle to visualization and analysis.
+- Differences between the original PIC32 version and the ESP32-S3 version under development.
+- Main firmware modules, peripherals, and connections to host applications.
+- Implementation status and verified features of each version.
 
-### 2. Hardware ESP32-S3
+### 2. ESP32-S3 Hardware
 
-- Přehled desky, její revize a hlavní součástky.
-- Napájení, ochrany, konektory a propojení s vozidlem.
-- Přiřazení GPIO, LED, CAN a dalších periferií podle konkrétní revize.
-- Poznámky k osazení a návaznost schématu na PCB.
+- Board overview, revisions, and main components.
+- Power supply, protection circuits, connectors, and vehicle connections.
+- GPIO assignments, LEDs, CAN, and other peripherals for each board revision.
+- Assembly notes and the relationship between the schematic and PCB layout.
 
-### 3. Vývojové prostředí a firmware
+### 3. Development Environment and Firmware
 
-- Instalace a nastavení používané verze ESP-IDF.
-- Konfigurace projektu, sestavení a nahrání firmwaru.
-- Sériová konzole, ladění a řešení běžných problémů.
-- Organizace modulů, RTL, časování a rozdělení práce mezi jádra.
-- Samostatný postup pro původní firmware PIC32.
+- Installation and setup of the ESP-IDF version used by the project.
+- Project configuration, building, and flashing firmware.
+- Serial console, debugging, and troubleshooting.
+- Module organization, RTL, timing, and distribution of work across CPU cores.
+- A separate workflow for the original PIC32 firmware.
 
-### 4. Knihovny gEDA a PCB
+### 4. gEDA and PCB Libraries
 
-- Klonování repozitáře gaf a registrace knihoven.
-- Vyhledávání symbolů a footprintů používaných v CarMon.
-- Pravidla pojmenování a úprav knihovních prvků.
-- Kontrola číslování pinů, rozměrů a shody s konkrétní součástkou.
+- Cloning the gaf repository and registering the libraries.
+- Finding symbols and footprints used in CarMon.
+- Naming conventions and guidelines for editing library entries.
+- Checking pin numbering, dimensions, and compatibility with the selected component.
 
-### 5. Komunikační protokol
+### 5. Communication Protocol
 
-- Přehled dostupných transportů pro jednotlivé verze firmwaru.
-- Formát příkazů a odpovědí, chybové stavy a příklady relací.
-- Diagnostické a konfigurační příkazy.
-- Rozlišení implementovaných a dosud nepodporovaných příkazů.
+- Available communication transports for each firmware version.
+- Command and response formats, error conditions, and example sessions.
+- Diagnostic and configuration commands.
+- Identification of implemented and currently unsupported commands.
 
-### 6. Měření, logování a analýza dat
+### 6. Measurement, Logging, and Data Analysis
 
-- Standardní OBD PID a specifické definice pro Toyota 1AD-FTV a 2AD-FTV.
-- Převod surových hodnot na fyzikální veličiny.
-- Skupiny a periody měření, časové značky a formát záznamů.
-- SD záznamy, DLFS a extrakce dat u příslušné verze firmwaru.
-- Převod CSV a vykreslení průběhů pomocí desktopových nástrojů.
+- Standard OBD PIDs and definitions specific to Toyota 1AD-FTV and 2AD-FTV engines.
+- Conversion of raw values into physical quantities.
+- Measurement groups and sampling periods, timestamps, and record formats.
+- SD recordings, DLFS, and data extraction for the applicable firmware version.
+- CSV conversion and plotting with the desktop tools.
 
-### 7. Oživení desky a ověřování
+### 7. Board Bring-up and Verification
 
-- Kontroly před prvním zapnutím a postup prvního spuštění.
-- Ověření napájení, konzole, LED a jednotlivých periferií.
-- Samostatné testy komunikace a záznamu dat.
-- Záznam výsledků: revize desky, verze firmwaru, podmínky měření a známá omezení.
+- Checks before applying power and the initial startup procedure.
+- Verification of power supplies, the console, LEDs, and individual peripherals.
+- Separate tests for communication and data logging.
+- Recording results: board revision, firmware version, test conditions, and known limitations.
 
-## Jak dokumentaci udržovat
+## Maintaining the Documentation
 
-- U hardwarových postupů uvádět revizi desky; u firmwarových postupů verzi nebo commit.
-- Rozlišovat plánovanou funkci, úspěšný překlad, softwarový test a ověření na skutečné desce.
-- Postupy pro PIC32 a ESP32-S3 označovat samostatně, aby nebyly zaměňovány.
-- Místo kopírování zdrojového kódu a knihoven odkazovat na příslušné soubory v CarMon nebo gaf.
-- Do veřejné dokumentace neukládat Wi-Fi hesla ani jiné přístupové údaje.
+- State the board revision in hardware procedures and the firmware version or commit in firmware procedures.
+- Distinguish planned features, successful builds, software tests, and verification on a physical board.
+- Clearly label PIC32 and ESP32-S3 procedures to avoid mixing them up.
+- Link to the relevant files in CarMon or gaf rather than duplicating source code and libraries.
+- Keep Wi-Fi passwords and other credentials out of public documentation.
 
-Wiki se bude doplňovat postupně podle skutečného stavu projektu a výsledků ověřování.
+This wiki will grow as the project develops and verification results become available.
